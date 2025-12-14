@@ -1,0 +1,48 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 15px 40px;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #1877f2;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: #1877f2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  background: #166fe5;
+}
+
+.nav-btn.logout {
+  background: #e53935;
+}
+
+.nav-btn.logout:hover {
+  background: #c62828;
+}

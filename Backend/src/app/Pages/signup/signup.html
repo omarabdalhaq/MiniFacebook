@@ -1,0 +1,53 @@
+<div class="login-container">
+    <p-card class="login-card">
+        <div class="logo">f</div>
+        <h2 class="title">Mini Facebook</h2>
+        <p class="subtitle">Join Mini Facebook and start sharing</p>
+
+        @if (errorMessage !== '') {
+        <p class="error">{{ errorMessage }}</p>
+        }
+
+        <div class="input-group">
+            <div class="input-group">
+                <div class="float-wrapper">
+                    <input id="displayName" [(ngModel)]="displayName" placeholder=" " />
+                    <label for="displayName">Display Name</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="float-wrapper">
+                <input id="userName" name="signup-username" autocomplete="off" placeholder=" " />
+                <label for="userName">Username</label>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="float-wrapper">
+                <input id="email" type="email" [(ngModel)]="email" placeholder=" " />
+                <label for="email">Email</label>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="float-wrapper">
+                <input id="password" type="password" [(ngModel)]="password" name="signup-password"
+                    autocomplete="new-password" placeholder=" " />
+                <label for="password">Password</label>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="float-wrapper">
+                <textarea id="bio" [(ngModel)]="bio" placeholder=" "></textarea>
+                <label for="bio">Bio (optional)</label>
+            </div>
+        </div>
+
+        <button pButton label="Sign Up" class="login-button" (click)="signup()"></button>
+
+        <a routerLink="/login" class="register-link">Already have an account? Login</a>
+    </p-card>
+</div>

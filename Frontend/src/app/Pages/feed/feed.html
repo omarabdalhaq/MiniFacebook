@@ -1,0 +1,61 @@
+<div class="feed-container">
+    <h2>News Feed</h2>
+
+    @if(hasNoPosts()){
+    <div class="empty-feed">🚀 لا يوجد منشورات — اكتب أول منشور!</div>
+    } @else {
+    @for(post of posts(); track post.id) {
+    <p-card class="post-card">
+
+        <div class="post-header">
+            <div class="avatar">
+                <img *ngIf="post.authorImage" [src]="getAuthorImage(post)" class="author-img" />
+                <span *ngIf="!post.authorImage">{{ getAvatarLetter(post) }}</span>
+            </div>
+            <div>
+                <div class="author-name" [routerLink]="['/profile', post.userId]" style="cursor:pointer;">
+                    {{ post.authorName }}
+                </div>
+
+                <div class="post-date">{{ post.createdAt | date:'MMM d, h:mm a' }}</div>
+            </div>
+        </div>
+
+        <p class="post-text">{{ post.text }}</p>
+
+        @if(post.mediaUrl){
+        <div class="post-media">
+            <img [src]="getMediaUrl(post)" />
+        </div>
+        }
+
+        <div class="post-footer">
+
+            <button pButton icon="pi pi-heart" class="p-button-text like-btn"
+                [ngClass]="{'liked': post.likedByCurrentUser}" (click)="toggleLike(post)">
+            </button>
+
+            <button pButton class="p-button-text" label="{{ post.likesCount }} Likes" *ngIf="post.likesCount > 0"
+                (click)="showLikes(post.id)">
+            </button>
+
+        </div>
+
+
+    </p-card>
+    }
+    }
+
+    @if(loading){
+    <div class="loading-indicator">
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+    }
+</div>
+
+<p-dialog [(visible)]="likesDialog" header="Liked By" [modal]="true" [style]="{ width: '350px' }">
+    <div *ngFor="let like of likesList" class="like-item">
+        <i class="pi pi-user"></i>
+        {{ like.displayName || like.userName }}
+    </div>
+</p-dialog>

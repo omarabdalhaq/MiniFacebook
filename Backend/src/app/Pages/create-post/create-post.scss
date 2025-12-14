@@ -1,0 +1,27 @@
+.text-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  height: 100px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  resize: none;
+}
+
+.text-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.preview img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 15px;
+}

@@ -1,0 +1,18 @@
+<p-dialog header="Create Post" [(visible)]="visible" modal="true" [style]="{width: '40vw'}">
+
+    <textarea [(ngModel)]="text" placeholder="What's on your mind?" rows="4" class="text-input"></textarea>
+
+    <p-fileUpload mode="basic" name="file" chooseLabel="Upload Image" (onSelect)="onFileSelect($event)">
+    </p-fileUpload>
+
+    <div class="preview" *ngIf="previewUrl">
+        <img [src]="previewUrl" />
+        <button pButton severity="danger" label="Remove" (click)="clearImage()" style="margin-top: 5px"></button>
+    </div>
+
+    <div class="dialog-footer">
+        <button pButton label="Cancel" severity="secondary" (click)="visible=false"></button>
+        <button pButton label="Publish" [disabled]="isDisabled" (click)="publish()"></button>
+    </div>
+
+</p-dialog>

@@ -1,0 +1,124 @@
+<p-card class="profile-card">
+
+    <div class="cover-section">
+        <img *ngIf="profile?.coverImageUrl" [src]="profile.coverImageUrl + '?t=' + imageVersion" class="cover-img" />
+
+        <button pButton icon="pi pi-image" label="Change Cover" class="p-button-sm p-button-secondary cover-change-btn"
+            (click)="coverInput.click()"></button>
+        <input type="file" #coverInput style="display:none" (change)="uploadCoverImage($event)" />
+    </div>
+
+    <div class="profile-image-box">
+        <img *ngIf="profile?.profileImageUrl" [src]="profile.profileImageUrl + '?t=' + imageVersion"
+            class="profile-img" />
+        <button pButton icon="pi pi-image" class="profile-edit-btn" (click)="profileInput.click()">
+        </button>
+        <input type="file" #profileInput style="display:none" (change)="uploadProfileImage($event)" />
+    </div>
+    <h2 class="name">{{ profile?.displayName || profile?.name }}</h2>
+    <p class="bio" *ngIf="profile?.bio">{{ profile.bio }}</p>
+
+    <div class="stats">
+        <span><b>{{ postsCount }}</b> Posts</span>
+    </div>
+
+    <h3 style="margin-top:20px;">Posts</h3>
+
+    <div *ngIf="noPosts()" class="empty-feed">🚀 No posts yet</div>
+
+    <div class="feed-container" *ngIf="hasPosts()">
+        <p-card *ngFor="let post of posts()" class="post-card">
+            <div class="post-header">
+                <div class="avatar">
+                    <img *ngIf="post.authorImage" [src]="getAuthorImage(post)" class="author-img" />
+                </div>
+                <div>
+                    <a class="author-name" [href]="'/profile/' + post.userId"
+                        style="cursor:pointer; text-decoration:none; color:inherit; display:block;">
+                        {{ post.authorName }}
+                    </a>
+
+                    <div class="post-date">{{ post.createdAt | date:'MMM d, h:mm a' }}</div>
+                </div>
+            </div>
+
+            <p class="post-text">{{ post.text }}</p>
+
+            <img *ngIf="post.mediaUrl" [src]="post.mediaUrl" class="post-img">
+
+            <div class="post-actions">
+
+                <button pButton icon="pi pi-heart" class="p-button-text like-btn"
+                    [ngClass]="{'liked': post.likedByCurrentUser}" (click)="toggleLike(post)">
+                </button>
+
+                <button pButton class="p-button-text" label="{{ post.likesCount }} Likes" *ngIf="post.likesCount > 0"
+                    (click)="showLikes(post.id)">
+                </button>
+
+                <button pButton icon="pi pi-pencil" label="Edit" class="p-button-rounded p-button-warning p-button-sm"
+                    *ngIf="isProfileOwner" (click)="openEditPost(post)">
+                </button>
+                <button pButton icon="pi pi-trash" label="Delete" class="p-button-danger p-button-sm"
+                    *ngIf="isProfileOwner" (click)="openDeleteDialog(post.id)">
+                </button>
+
+            </div>
+
+        </p-card>
+    </div>
+
+    <div *ngIf="loading" class="loading-indicator">
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+</p-card>
+
+<p-dialog header="Delete Post" [(visible)]="showDeleteDialog" [modal]="true" [closable]="false"
+    [style]="{ width: '400px' }" [draggable]="false">
+
+    <p class="m-0">
+        Are you sure you want to delete this post?
+    </p>
+
+    <ng-template pTemplate="footer">
+        <button pButton label="Cancel" class="p-button-text" (click)="showDeleteDialog = false">
+        </button>
+
+        <button pButton label="Delete" class="p-button-danger" (click)="confirmDelete()">
+        </button>
+    </ng-template>
+
+</p-dialog>
+
+<p-dialog [(visible)]="likesDialog" header="Liked By" [modal]="true" [style]="{ width: '350px' }">
+    <div *ngFor="let like of likesList" class="like-item">
+        <i class="pi pi-user"></i>
+        {{ like.displayName || like.userName }}
+    </div>
+</p-dialog>
+
+<p-dialog header="Edit Post" [(visible)]="editPostDialog" modal="true" [style]="{ width: '40vw' }">
+
+    <textarea [(ngModel)]="editPostText" placeholder="Edit your post..." rows="4" class="text-input">
+  </textarea>
+
+    <p-fileUpload mode="basic" name="file" chooseLabel="Change Image" (onSelect)="onEditImageSelect($event)">
+    </p-fileUpload>
+
+    <div class="preview" *ngIf="editImagePreview">
+        <img [src]="editImagePreview" />
+        <button pButton severity="danger" label="Remove" (click)="clearEditImage()" style="margin-top: 5px">
+        </button>
+    </div>
+
+    <div class="dialog-footer">
+        <button pButton label="Cancel" severity="secondary" (click)="closeEditPost()">
+        </button>
+
+        <button pButton label="Save" [disabled]="editPostText.trim().length === 0" (click)="savePostEdit()">
+        </button>
+    </div>
+
+</p-dialog>
+
+<app-create-post (submitPost)="handlePostCreated()"></app-create-post>

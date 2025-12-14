@@ -1,0 +1,30 @@
+<div class="login-container">
+    <p-card class="login-card">
+
+        <div class="logo">f</div>
+        <h2 class="title">Mini Facebook</h2>
+        <p class="subtitle">Connect with people and share your moments</p>
+
+        @if (errorMessage !== '') {
+        <p class="error">{{ errorMessage }}</p>
+        }
+        <div class="input-group">
+            <span class="float-wrapper">
+                <input type="text" name="login-email" autocomplete="off" placeholder=" " [(ngModel)]="email" />
+                <label>Email</label>
+            </span>
+        </div>
+
+        <div class="input-group">
+            <span class="float-wrapper">
+                <input type="password" name="login-password" autocomplete="new-password" placeholder=" "
+                    [(ngModel)]="password" />
+                <label>Password</label>
+            </span>
+        </div>
+        <button pButton label="Login" class="login-button" (click)="login()"></button>
+
+        <a routerLink="/signup" class="register-link">Create new account</a>
+
+    </p-card>
+</div>

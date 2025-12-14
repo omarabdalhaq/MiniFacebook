@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <div class="brand" (click)="goToFeed()">Mini Facebook</div>
+
+    <div class="actions">
+        <button pButton class="nav-btn" (click)="createPostClick()">
+            <i class="pi pi-pencil"></i> Create Post
+        </button>
+
+        <button pButton class="nav-btn" [routerLink]="['/profile', currentUserId]">
+            <i class="pi pi-user"></i> Profile
+        </button>
+
+        <button pButton class="nav-btn logout" (click)="logoutClick()">
+            <i class="pi pi-sign-out"></i>
+        </button>
+    </div>
+</nav>

@@ -1,0 +1,7 @@
+<app-navbar *ngIf="showNavbar" (createClicked)="openCreate()" (logoutClicked)="logout()">
+</app-navbar>
+
+<router-outlet></router-outlet>
+
+<app-create-post #createPost (submitPost)="handleCreated($event)">
+</app-create-post>

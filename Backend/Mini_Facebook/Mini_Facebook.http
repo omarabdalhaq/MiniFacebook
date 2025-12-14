@@ -1,0 +1,6 @@
+@Mini_Facebook_HostAddress = http://localhost:5226
+
+GET {{Mini_Facebook_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
