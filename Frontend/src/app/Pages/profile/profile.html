@@ -3,7 +3,7 @@
     <div class="cover-section">
         <img *ngIf="profile?.coverImageUrl" [src]="profile.coverImageUrl + '?t=' + imageVersion" class="cover-img" />
 
-        <button ngIf="isProfileOwner" pButton icon="pi pi-image" label="Change Cover"
+        <button *ngIf="isProfileOwner" pButton icon="pi pi-image" label="Change Cover"
             class="p-button-sm p-button-secondary cover-change-btn" (click)="coverInput.click()"></button>
         <input type="file" #coverInput style="display:none" (change)="uploadCoverImage($event)" />
     </div>
@@ -11,7 +11,7 @@
     <div class="profile-image-box">
         <img *ngIf="profile?.profileImageUrl" [src]="profile.profileImageUrl + '?t=' + imageVersion"
             class="profile-img" />
-        <button ngIf="isProfileOwner" pButton icon="pi pi-image" class="profile-edit-btn"
+        <button *ngIf="isProfileOwner" pButton icon="pi pi-image" class="profile-edit-btn"
             (click)="profileInput.click()">
         </button>
         <input type="file" #profileInput style="display:none" (change)="uploadProfileImage($event)" />
